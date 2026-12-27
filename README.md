@@ -1,2 +1,92 @@
-# Grand-Theft-Photo
-A Python script the snatches your photos from your iPhone to your local machine per year.
+# 📸 Grand Theft Photo
+
+**The perfect photo heist: choose a year, and this Python script grabs every photo and video from your iPhone and makes a clean getaway to your computer.**
+
+No memories are harmed (or deleted) in the process. The script only reads from your iPhone.
+
+## What it does
+
+- Connects to your iPhone over a USB cable
+- Reads the date inside each file and lists how many photos and videos you have per year
+- Copies everything from the year you pick into its own folder: photos, videos, edited versions and the moving part of Live Photos
+- Ignores items in "Recently Deleted"
+- Skips files you already copied, so you can safely run it again
+- Supports HEIC, JPG, PNG, DNG, GIF, WebP and TIFF photos, and MOV, MP4 and M4V videos
+
+```text
+Year       Photos      Videos  Live clips      Edited
+-----------------------------------------------------
+2022          812          64         530          41
+2023         1204          98         790          77   (37 by file date)
+2024          956          71         655          52
+-----------------------------------------------------
+Total        2972         233        1975         170
+
+Year to copy (or q to quit): 2023
+```
+
+## Installation
+
+You need:
+
+- Python 3.9 or newer
+- An iPhone and a USB cable
+- A Mac. Linux (with `usbmuxd`) and Windows (with Apple's device drivers, installed with iTunes or the Apple Devices app) may work too, but are untested.
+
+1. Download or clone this repository and open a terminal in its folder.
+2. Optional, but recommended: create a virtual environment.
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. Install the one dependency, [pymobiledevice3](https://github.com/doronz88/pymobiledevice3):
+
+   ```bash
+   python3 -m pip install pymobiledevice3
+   ```
+
+## Running it
+
+1. Connect your iPhone with the cable and unlock it.
+2. Start the script:
+
+   ```bash
+   python3 grand_theft_photo.py
+   ```
+
+3. If the iPhone asks, tap **Trust** and enter your passcode.
+4. Type a year from the list and press Enter. Pick another year afterwards, or type `q` to quit.
+
+Files are saved to `Pictures/iPhone Photos/<year>` in your home folder. To save them somewhere else:
+
+```bash
+python3 grand_theft_photo.py --dest "/path/to/folder"
+```
+
+### What the files are called
+
+| File | What it is |
+| --- | --- |
+| `IMG_0001.HEIC` | The original photo |
+| `IMG_0001.MOV` | A video, or the moving part of the Live Photo with the same name |
+| `IMG_0001_edited.HEIC` | The version you edited in the Photos app |
+| `100APPLE_IMG_0001.HEIC` | iPhones sometimes reuse a name; the folder name then keeps the files apart |
+
+## Good to know
+
+- **iCloud:** with "Optimize iPhone Storage" turned on, some originals exist only in iCloud. The script can't see or copy those.
+- **Files without a date:** some screenshots and files from messaging apps have no date inside them. The script uses the file's date instead and marks them "by file date", so their year may be wrong.
+- **Edited photos and videos:** you get both the original and the edited version, in the same year folder.
+- **Recently deleted items:** the script reads the iPhone's photo library to recognize them. If it can't read the library, it asks before including them.
+- **Hidden photos** are copied like any others.
+
+## Troubleshooting
+
+| Problem | What to try |
+| --- | --- |
+| No iPhone found | Check the cable, unlock the iPhone and run the script again |
+| The iPhone is locked or not trusted | Unlock it, reconnect the cable and tap **Trust** |
+| The connection was lost | Reconnect and run the script again; it skips what you already have |
+| `Missing package` | Run the install command above with the same Python you use to start the script |
