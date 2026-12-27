@@ -9,20 +9,20 @@ No memories are harmed (or deleted) in the process. The script only reads from y
 - Connects to your iPhone over a USB cable
 - Reads the date inside each file and lists how many photos and videos you have per year
 - Copies everything from the year you pick into its own folder: photos, videos, edited versions and the moving part of Live Photos
-- Ignores items in "Recently Deleted"
 - Skips files you already copied, so you can safely run it again
 - Supports HEIC, JPG, PNG, DNG, GIF, WebP and TIFF photos, and MOV, MP4 and M4V videos
 
 ```text
-Year       Photos      Videos  Live clips      Edited
------------------------------------------------------
-2022          812          64         530          41
-2023         1204          98         790          77   (37 by file date)
-2024          956          71         655          52
------------------------------------------------------
-Total        2972         233        1975         170
+Year       📷 Photos      🎬 Videos  ✨ Live clips      🎨 Edited
+-----------------------------------------------------------------
+2022             812             64            530             41
+2023            1204             98            790             77   ⚠️  37 by file date
+2024             956             71            655             52
+-----------------------------------------------------------------
+Total           2972            233           1975            170
 
-Year to copy (or q to quit): 2023
+📅 Year to copy (or q to quit): 2023
+🚚 Copying ███████████░░░░░░░░░░░░░░░░░░░  38%  824/2169 files, 3.61/9.50 GB
 ```
 
 ## Installation
@@ -59,7 +59,9 @@ You need:
 3. If the iPhone asks, tap **Trust** and enter your passcode.
 4. Type a year from the list and press Enter. Pick another year afterwards, or type `q` to quit.
 
-Files are saved to `Pictures/iPhone Photos/<year>` in your home folder. To save them somewhere else:
+On a Mac, files are saved to `Pictures/<year>` in your home folder, for example `Pictures/2023`. On other systems, they go to `Pictures/iPhone Photos/<year>`. The year folder is created if it doesn't exist yet, and files you copied there before are skipped.
+
+To save them somewhere else:
 
 ```bash
 python3 grand_theft_photo.py --dest "/path/to/folder"
@@ -79,7 +81,7 @@ python3 grand_theft_photo.py --dest "/path/to/folder"
 - **iCloud:** with "Optimize iPhone Storage" turned on, some originals exist only in iCloud. The script can't see or copy those.
 - **Files without a date:** some screenshots and files from messaging apps have no date inside them. The script uses the file's date instead and marks them "by file date", so their year may be wrong.
 - **Edited photos and videos:** you get both the original and the edited version, in the same year folder.
-- **Recently deleted items:** the script reads the iPhone's photo library to recognize them. If it can't read the library, it asks before including them.
+- **Recently deleted items** may be counted and copied too, because they stay on the iPhone for a while. To leave them out, empty "Recently Deleted" in the Photos app first. That deletes them for good.
 - **Hidden photos** are copied like any others.
 
 ## Troubleshooting
