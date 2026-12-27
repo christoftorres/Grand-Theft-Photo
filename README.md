@@ -2,26 +2,29 @@
 
 **The perfect photo heist: choose a year, and this Python script grabs every photo and video from your iPhone and makes a clean getaway to your computer.**
 
-No memories are harmed (or deleted) in the process. The script only reads from your iPhone.
+No memories are harmed in the process: nothing is deleted from your iPhone unless you ask for it, and only after every file was checked against its copy.
 
 ## What it does
 
 - Connects to your iPhone over a USB cable
-- Reads the date inside each file and lists how many photos and videos you have per year
+- Reads the date inside each file and lists how many photos and videos you have per year and how much space they take
 - Copies everything from the year you pick into its own folder: photos, videos, edited versions and the moving part of Live Photos
+- Can delete copied files from the iPhone to free up space, after comparing each one with its copy
 - Skips files you already copied, so you can safely run it again
 - Supports HEIC, JPG, PNG, DNG, GIF, WebP and TIFF photos, and MOV, MP4 and M4V videos
 
 ```text
-Year       📷 Photos      🎬 Videos  ✨ Live clips      🎨 Edited
------------------------------------------------------------------
-2022             812             64            530             41
-2023            1204             98            790             77   ⚠️  37 by file date
-2024             956             71            655             52
------------------------------------------------------------------
-Total           2972            233           1975            170
+Year       📷 Photos      🎬 Videos  ✨ Live clips      🎨 Edited       🧮 Total        💾 Size
+-----------------------------------------------------------------------------------------------
+2022             812             64            530             41           1447         6.2 GB
+2023            1204             98            790             77           2169         9.5 GB   ⚠️  37 by file date
+2024             956             71            655             52           1734         7.4 GB
+-----------------------------------------------------------------------------------------------
+Total           2972            233           1975            170           5350        23.1 GB
 
-📅 Year to copy (or q to quit): 2023
+📅 Type a year to copy it, for example 2023
+🧹 Type 'delete 2023' to delete copied files from the iPhone
+👉 Your choice (or q to quit): 2023
 🚚 Copying ███████████░░░░░░░░░░░░░░░░░░░  38%  824/2169 files, 3.61/9.50 GB
 ```
 
@@ -66,6 +69,21 @@ To save them somewhere else:
 ```bash
 python3 grand_theft_photo.py --dest "/path/to/folder"
 ```
+
+### Freeing up space on the iPhone
+
+> **Warning:** deleting can't be undone. The files don't go to "Recently Deleted". Make a second backup first, because the copies on your computer may be the only ones left.
+
+After copying a year, type `delete` and the year, for example `delete 2023`. The script then:
+
+1. Asks whether iCloud Photos is turned on. If it is, the script stops; delete the photos in the Photos app instead, which also removes them from iCloud and your other devices.
+2. Compares every file on the iPhone, byte by byte, with its copy in the year folder. Files without an identical copy stay on the iPhone. Files that belong together, such as a Live Photo and its clip, are only deleted together.
+3. Shows how much space will be freed, and how much is free before and after.
+4. Deletes only if you type `DELETE`.
+
+The Photos app keeps its own list of photos, so it may keep showing previews of deleted ones. **Try it with a year that has only a few photos first.**
+
+If a file stays on the iPhone although you copied it, the copy is different or was moved, renamed or changed. Remove that copy from the year folder, copy the year again and retry.
 
 ### What the files are called
 
